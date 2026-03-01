@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Exam Result{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="kicker">Exam complete</p>
+  <h1>{{ session.classroom.name }}</h1>
+  <p>Score: <strong>{{ session.score_percent }}%</strong></p>
+  <p>Pass threshold: {{ session.pass_threshold }}%</p>
+  <p><strong>{% if passed %}Passed{% else %}Not passed{% endif %}</strong></p>
+</section>
+
+<section class="card">
+  <h2>Review</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Question</th><th>Your answer</th><th>Correct</th></tr>
+      </thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row.order_index|add:1 }}</td>
+          <td>{{ row.question.stem }}</td>
+          <td>{{ row.selected_option }}</td>
+          <td>{{ row.question.correct_option }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{% url 'quiz:student_dashboard' %}">Back to dashboard</a>
+  </div>
+</section>
+{% endblock %}

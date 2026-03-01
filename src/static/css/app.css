@@ -1,0 +1,388 @@
+:root {
+  --uol-blue: #005ea5;
+  --uol-blue-dark: #003a6b;
+  --uol-blue-soft: #e8f1fb;
+  --uol-bg: #f5f6fa;
+  --uol-surface: #ffffff;
+  --uol-ink: #1f2933;
+  --uol-muted: #536274;
+  --uol-line: #d9dee8;
+  --uol-success-bg: #e6f4ec;
+  --uol-success-border: #b6ddc5;
+  --uol-success-ink: #1c5c39;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.rb-page {
+  margin: 0;
+  color: var(--uol-ink);
+  background: var(--uol-bg);
+  line-height: 1.45;
+}
+
+.app-main {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 3px solid var(--uol-blue);
+  box-shadow: 0 1px 8px rgba(31, 41, 51, 0.08);
+}
+
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0;
+}
+
+.brand {
+  color: var(--uol-blue-dark);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--uol-blue-dark);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  background: var(--uol-blue-soft);
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--uol-ink);
+}
+
+.hero {
+  padding: 0.35rem 0 0.75rem;
+}
+
+.kicker {
+  color: var(--uol-blue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: var(--uol-blue);
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--uol-blue-dark);
+  outline: none;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--uol-blue-dark);
+  border-color: var(--uol-blue);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: var(--uol-blue-soft);
+}
+
+.card {
+  background: var(--uol-surface);
+  border: 1px solid var(--uol-line);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0;
+  box-shadow: 0 1px 4px rgba(31, 41, 51, 0.06);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+  grid-template-columns: 1fr;
+}
+
+.metrics-zone {
+  margin-bottom: 1.15rem;
+}
+
+.quiz-zone {
+  margin-top: 0.35rem;
+}
+
+.cards-grid {
+  grid-template-columns: 1fr;
+}
+
+.form-row {
+  margin-bottom: 0.8rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #b8c3cf;
+  font: inherit;
+  color: var(--uol-ink);
+  background: #fff;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+}
+
+.messages .alert {
+  margin-top: 0.65rem;
+  background: var(--uol-success-bg);
+  border: 1px solid var(--uol-success-border);
+  color: var(--uol-success-ink);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.metric {
+  background: #fff;
+  border: 1px solid var(--uol-line);
+  border-radius: 10px;
+  padding: 0.6rem;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metric .label {
+  color: var(--uol-muted);
+  font-size: 0.82rem;
+}
+
+.metric .value {
+  color: var(--uol-blue-dark);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.option-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border: 1px solid var(--uol-line);
+  border-radius: 8px;
+  padding: 0.5rem 0.55rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.option-item:hover {
+  background: #f7fbff;
+  border-color: #b3d1f0;
+}
+
+.option-item--feedback {
+  cursor: default;
+}
+
+.option-item--feedback:hover {
+  background: #fff;
+  border-color: var(--uol-line);
+}
+
+.option-item--correct {
+  border-color: #87c29e;
+  background: #f1fbf4;
+}
+
+.option-item--wrong {
+  border-color: #ebb3b3;
+  background: #fff4f4;
+}
+
+.option-item input[type="radio"] {
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+
+.option-key {
+  color: var(--uol-blue-dark);
+  font-weight: 700;
+  min-width: 1.5rem;
+}
+
+.option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.option-tag {
+  color: var(--uol-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+  white-space: nowrap;
+}
+
+.practice-answer-form {
+  margin-top: 0.55rem;
+}
+
+.small {
+  color: var(--uol-muted);
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  background: #fff;
+}
+
+thead th {
+  background: #f7f9fc;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--uol-line);
+  padding: 0.58rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.quiz-loader {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--uol-blue-dark);
+  padding: 0.7rem 0.15rem 0.2rem;
+  font-weight: 600;
+}
+
+.quiz-loader.htmx-request {
+  display: inline-flex;
+}
+
+.quiz-loader.is-visible {
+  display: inline-flex;
+}
+
+.quiz-loader__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #b3d1f0;
+  border-top-color: var(--uol-blue);
+  border-radius: 50%;
+  animation: quiz-spin 0.8s linear infinite;
+}
+
+@keyframes quiz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 760px) {
+  .metrics-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .cards-grid.cards-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .grid-2 {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .nav {
+    width: 100%;
+  }
+}

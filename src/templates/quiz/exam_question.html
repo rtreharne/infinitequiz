@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Exam {{ session.classroom.name }}{% endblock %}
+{% block content %}
+<section
+  class="metrics-zone"
+  id="metrics-zone"
+  hx-get="{% url 'quiz:metrics' session.classroom.slug %}"
+  hx-trigger="load, every 8s"
+  hx-swap="innerHTML"
+>
+  {% include "quiz/partials/_metrics_strip.html" with metrics=metrics %}
+</section>
+
+<section class="card quiz-zone">
+  <p class="kicker">Exam mode</p>
+  <h1>{{ session.classroom.name }}</h1>
+  <p>Question {{ index|add:1 }} of {{ total }}</p>
+  <p>{{ item.question.stem }}</p>
+  <form method="post" action="{% url 'quiz:exam_submit' session.id index %}">
+    {% csrf_token %}
+    <div class="option-list">
+      {% for key, value in item.question.options.items %}
+        <label class="option-item">
+          <input type="radio" name="selected_option" value="{{ key }}" required>
+          <strong>{{ key }}.</strong> <span>{{ value }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Submit</button>
+    </div>
+  </form>
+</section>
+<script>
+  (function () {
+    const csrf = document.querySelector("input[name=csrfmiddlewaretoken]")?.value || "";
+    const sendFocus = function (eventType) {
+      const body = new URLSearchParams({
+        classroom_id: "{{ session.classroom.id }}",
+        event_type: eventType,
+        context: "exam"
+      });
+      fetch("{% url 'analytics_app:focus' %}", {
+        method: "POST",
+        headers: {"X-CSRFToken": csrf, "Content-Type": "application/x-www-form-urlencoded"},
+        body
+      });
+    };
+    window.addEventListener("blur", function () { sendFocus("blur"); });
+    document.addEventListener("visibilitychange", function () {
+      sendFocus(document.hidden ? "hidden" : "return");
+    });
+  })();
+</script>
+{% endblock %}

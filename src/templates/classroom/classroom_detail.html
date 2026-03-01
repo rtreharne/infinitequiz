@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ classroom.name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Classroom</p>
+  <h1>{{ classroom.name }}</h1>
+  <p>{{ classroom.description }}</p>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{% url 'classroom:edit' classroom.slug %}">Edit settings</a>
+    <a class="btn btn-ghost" href="{% url 'classroom:invite_regenerate' classroom.slug %}">Regenerate invite</a>
+  </div>
+  {% if invite_url %}
+    <div class="card">
+      <strong>Student join link</strong>
+      <p class="small">{{ invite_url }}</p>
+    </div>
+  {% endif %}
+</section>
+
+<section
+  id="metrics-zone"
+  hx-get="{% url 'quiz:metrics' classroom.slug %}"
+  hx-trigger="load, every 8s"
+  hx-swap="innerHTML"
+>
+  <div class="card"><p class="small">Loading class metrics...</p></div>
+</section>
+
+<section class="grid grid-2">
+  <article class="card">
+    <h2>Upload learning content</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in upload_form %}
+        <div class="form-row">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}<div class="small">{{ field.errors|striptags }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn" type="submit">Upload</button>
+    </form>
+    <p class="small">Supported: .txt, .pptx, .docx, .pdf (text-based)</p>
+  </article>
+
+  <article class="card">
+    <h2>Recent students</h2>
+    {% for enrollment in enrollments %}
+      <p>{{ enrollment.student.email }} <span class="small">({{ enrollment.joined_at|date:"Y-m-d H:i" }})</span></p>
+    {% empty %}
+      <p class="small">No students joined yet.</p>
+    {% endfor %}
+  </article>
+</section>
+
+<section class="card">
+  <h2>Documents</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>File</th><th>Type</th><th>Status</th><th>Uploaded</th></tr>
+      </thead>
+      <tbody>
+      {% for d in documents %}
+        <tr>
+          <td>{{ d.file.name }}</td>
+          <td>{{ d.file_type }}</td>
+          <td>{{ d.processing_state }}</td>
+          <td>{{ d.uploaded_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">No documents yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

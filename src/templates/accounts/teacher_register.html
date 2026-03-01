@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Teacher Registration{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Create teacher account</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-row">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}<div class="small">{{ field.errors|striptags }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    {% if form.non_field_errors %}<div class="small">{{ form.non_field_errors|striptags }}</div>{% endif %}
+    <button class="btn" type="submit">Register</button>
+  </form>
+</section>
+{% endblock %}

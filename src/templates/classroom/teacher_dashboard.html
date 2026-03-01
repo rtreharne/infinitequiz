@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Teacher Workspace</p>
+  <h1>Your classes</h1>
+  <a class="btn" href="{% url 'classroom:create' %}">Create class</a>
+</section>
+
+<section class="grid cards-grid cards-grid--three">
+  {% for classroom in classrooms %}
+    <article class="card">
+      <h2>{{ classroom.name }}</h2>
+      <p class="small">{{ classroom.description|default:"No description yet." }}</p>
+      <p class="small">Students: {{ classroom.student_count }} | Documents: {{ classroom.doc_count }}</p>
+      <a class="btn btn-ghost" href="{% url 'classroom:detail' classroom.slug %}">Open class</a>
+    </article>
+  {% empty %}
+    <article class="card"><p>No classes yet.</p></article>
+  {% endfor %}
+</section>
+{% endblock %}

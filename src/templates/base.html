@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}InfiniteQuiz{% endblock %}</title>
+  <link rel="stylesheet" href="https://www.liverpool.ac.uk/rb/latest/assets/redbrick.css">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="rb-page">
+  <header class="rb-header site-header">
+    <div class="rb-header__section">
+      <div class="rb-block-container header-inner">
+        <a href="{% url 'core:home' %}" class="brand">InfiniteQuiz</a>
+        <nav class="nav">
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_teacher %}
+            <a href="{% url 'classroom:teacher_dashboard' %}">Teacher</a>
+          {% else %}
+            <a href="{% url 'quiz:student_dashboard' %}">Student</a>
+          {% endif %}
+          <a href="{% url 'accounts:logout' %}">Logout</a>
+        {% else %}
+          <a href="{% url 'accounts:teacher_login' %}">Teacher Login</a>
+          <a href="{% url 'accounts:teacher_register' %}">Teacher Register</a>
+        {% endif %}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="rb-block-container app-main">
+    {% if messages %}
+      <section class="messages">
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      </section>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

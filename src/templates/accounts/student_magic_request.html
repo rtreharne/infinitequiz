@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Student Join{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Join {{ invite.classroom.name }}</h1>
+  <p class="small">Use your institution email address to receive a secure magic link.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-row">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}<div class="small">{{ field.errors|striptags }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn" type="submit">Send magic link</button>
+  </form>
+</section>
+{% endblock %}

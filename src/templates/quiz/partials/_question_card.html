@@ -1,0 +1,124 @@
+{% if question %}
+<div>
+  <h2>Question</h2>
+  <p>{{ question.stem }}</p>
+  <form
+    id="practice-answer-form"
+    class="practice-answer-form"
+    method="post"
+    hx-post="{% url 'quiz:practice_submit' classroom.slug %}"
+    hx-target="#quiz-zone"
+    hx-swap="innerHTML"
+    hx-trigger="change once from:input[name='selected_option']"
+    hx-disabled-elt="input[name='selected_option']"
+  >
+    {% csrf_token %}
+    <input type="hidden" name="question_id" value="{{ question.id }}">
+    <input type="hidden" name="response_time_ms" id="response_time_ms" value="0">
+    <input type="hidden" name="focus_loss_count" id="focus_loss_count" value="0">
+    <div class="option-list">
+      {% for key, value in question.options.items %}
+        <label class="option-item">
+          <input type="radio" name="selected_option" value="{{ key }}" required>
+          <span class="option-key">{{ key }}.</span>
+          <span class="option-text">{{ value }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <noscript>
+      <div class="actions">
+        <button class="btn" type="submit">Submit answer</button>
+      </div>
+    </noscript>
+  </form>
+</div>
+<script>
+  (function () {
+    const t0 = Date.now();
+    const form = document.getElementById("practice-answer-form");
+    const responseTimeInput = form ? form.querySelector("input[name='response_time_ms']") : null;
+    const focusLossInput = form ? form.querySelector("input[name='focus_loss_count']") : null;
+    if (responseTimeInput) {
+      responseTimeInput.value = "0";
+    }
+    if (focusLossInput) {
+      focusLossInput.value = "0";
+    }
+
+    const csrf = document.querySelector("input[name=csrfmiddlewaretoken]")?.value || "";
+    window.__iqPracticeState = {
+      classroomId: "{{ classroom.id }}",
+      csrf: csrf,
+      endpoint: "{% url 'analytics_app:focus' %}",
+      focusLost: false,
+      answered: false
+    };
+
+    if (form) {
+      const radios = form.querySelectorAll("input[name='selected_option']");
+      radios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          const state = window.__iqPracticeState;
+          if (responseTimeInput) {
+            responseTimeInput.value = String(Date.now() - t0);
+          }
+          if (focusLossInput) {
+            focusLossInput.value = state && state.focusLost ? "1" : "0";
+          }
+          if (state) {
+            state.answered = true;
+          }
+        });
+      });
+    }
+
+    const sendFocus = function (eventType) {
+      const state = window.__iqPracticeState;
+      if (!state) {
+        return;
+      }
+      const body = new URLSearchParams({
+        classroom_id: state.classroomId || "",
+        event_type: eventType,
+        context: "practice"
+      });
+      fetch(state.endpoint, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": state.csrf || "",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body
+      });
+    };
+
+    const markFocusLossIfActive = function (eventType) {
+      const state = window.__iqPracticeState;
+      if (!state) {
+        return;
+      }
+      if ((eventType === "blur" || eventType === "hidden") && !state.answered) {
+        state.focusLost = true;
+        if (focusLossInput) {
+          focusLossInput.value = "1";
+        }
+      }
+    };
+
+    if (!window.__iqFocusBound) {
+      window.__iqFocusBound = true;
+      window.addEventListener("blur", function () {
+        markFocusLossIfActive("blur");
+        sendFocus("blur");
+      });
+      document.addEventListener("visibilitychange", function () {
+        const eventType = document.hidden ? "hidden" : "return";
+        markFocusLossIfActive(eventType);
+        sendFocus(eventType);
+      });
+    }
+  })();
+</script>
+{% else %}
+<p>No question available yet. Upload and process documents first.</p>
+{% endif %}

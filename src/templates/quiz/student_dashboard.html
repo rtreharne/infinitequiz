@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Student</p>
+  <h1>Your classes</h1>
+</section>
+
+<section class="grid cards-grid">
+  {% for card in cards %}
+    <article class="card">
+      <h2>{{ card.classroom.name }}</h2>
+      <div class="metrics-strip">
+        <div class="metric"><div class="label">Questions Answered</div><div class="value">{{ card.metrics.attempts }}</div></div>
+        <div class="metric"><div class="label">Accuracy</div><div class="value">{{ card.metrics.accuracy }}%</div></div>
+        <div class="metric"><div class="label">Coverage</div><div class="value">{{ card.metrics.coverage }}%</div></div>
+        <div class="metric"><div class="label">Focus Score</div><div class="value">{{ card.metrics.focus_score }}%</div></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="{% url 'quiz:practice' card.classroom.slug %}">Practice quiz</a>
+        {% if card.exam_unlocked %}
+          <a class="btn btn-ghost" href="{% url 'quiz:exam_start' card.classroom.slug %}">Start exam</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <article class="card"><p>You are not enrolled in any classes yet.</p></article>
+  {% endfor %}
+</section>
+{% endblock %}

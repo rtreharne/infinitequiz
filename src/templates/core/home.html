@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}InfiniteQuiz{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="kicker">University-ready formative assessment</p>
+  <h1>Upload content, auto-generate MCQs, and track progress live.</h1>
+  <p>Teachers create classes and students join with secure domain-restricted magic links.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'accounts:teacher_register' %}">Create Teacher Account</a>
+    <a class="btn btn-ghost" href="{% url 'accounts:teacher_login' %}">Teacher Login</a>
+  </div>
+</section>
+{% endblock %}

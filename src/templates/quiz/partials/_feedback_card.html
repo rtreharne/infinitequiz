@@ -1,0 +1,80 @@
+<div class="feedback-view">
+  <h2>Question</h2>
+  <p>{{ question.stem }}</p>
+  <div class="option-list option-list--feedback">
+    {% for key, value in question.options.items %}
+      <div class="option-item option-item--feedback
+        {% if key == question.correct_option %} option-item--correct{% endif %}
+        {% if key == attempt.selected_option and not attempt.is_correct %} option-item--wrong{% endif %}
+      ">
+        <span class="option-key">{{ key }}.</span>
+        <span class="option-text">{{ value }}</span>
+        <span class="option-tag">
+          {% if key == attempt.selected_option %}Your answer{% endif %}
+          {% if key == question.correct_option %}{% if key == attempt.selected_option %} · {% endif %}Correct{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h2>Feedback</h2>
+  {% if attempt.is_correct %}
+    <p><strong>Correct.</strong></p>
+  {% else %}
+    <p><strong>Not correct.</strong> Correct answer: {{ question.correct_option }}</p>
+  {% endif %}
+  <p>{{ question.explanation }}</p>
+
+  <div class="actions">
+    <button id="next-question-btn" type="button" class="btn">Next question now</button>
+    <p class="small">Next question in <span id="feedback-countdown">10</span>s</p>
+  </div>
+</div>
+<script>
+  (function () {
+    const nextUrl = "{% url 'quiz:practice_next' classroom.slug %}";
+    const loader = document.getElementById("quiz-loader");
+    const countdownEl = document.getElementById("feedback-countdown");
+    const button = document.getElementById("next-question-btn");
+    let secondsLeft = 10;
+    let started = false;
+    let timerId = null;
+
+    const goNext = function () {
+      if (started) {
+        return;
+      }
+      started = true;
+      if (timerId) {
+        clearInterval(timerId);
+      }
+      if (button) {
+        button.disabled = true;
+      }
+      if (countdownEl) {
+        countdownEl.textContent = "0";
+      }
+      if (loader) {
+        loader.classList.add("is-visible");
+      }
+
+      window.setTimeout(function () {
+        htmx.ajax("GET", nextUrl, { target: "#quiz-zone", swap: "innerHTML" });
+      }, 2000);
+    };
+
+    if (button) {
+      button.addEventListener("click", goNext);
+    }
+
+    timerId = window.setInterval(function () {
+      secondsLeft -= 1;
+      if (countdownEl) {
+        countdownEl.textContent = String(Math.max(0, secondsLeft));
+      }
+      if (secondsLeft <= 0) {
+        goNext();
+      }
+    }, 1000);
+  })();
+</script>

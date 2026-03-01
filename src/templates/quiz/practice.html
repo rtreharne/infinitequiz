@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Practice {{ classroom.name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Practice mode</p>
+  <h1>{{ classroom.name }}</h1>
+</section>
+
+<section
+  class="metrics-zone"
+  id="metrics-zone"
+  hx-get="{% url 'quiz:metrics' classroom.slug %}"
+  hx-trigger="load, every 8s"
+  hx-swap="innerHTML"
+>
+  {% include "quiz/partials/_metrics_strip.html" with metrics=metrics %}
+</section>
+
+<section id="quiz-zone" class="card quiz-zone">
+  {% include "quiz/partials/_question_card.html" with classroom=classroom question=question %}
+</section>
+
+<div id="quiz-loader" class="quiz-loader" aria-live="polite" aria-busy="true">
+  <span class="quiz-loader__spinner" aria-hidden="true"></span>
+  <span>Generating next question...</span>
+</div>
+<script>
+  (function () {
+    const loader = document.getElementById("quiz-loader");
+    document.body.addEventListener("htmx:afterSwap", function (event) {
+      if (!loader) {
+        return;
+      }
+      const target = event.detail && event.detail.target;
+      if (target && target.id === "quiz-zone") {
+        loader.classList.remove("is-visible");
+      }
+    });
+  })();
+</script>
+{% endblock %}
